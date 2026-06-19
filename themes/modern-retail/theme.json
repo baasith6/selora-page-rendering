@@ -1,0 +1,28 @@
+{
+  "name": "Modern Retail",
+  "version": "1.0",
+  "colors": {
+    "primary": "#2563eb",
+    "secondary": "#1e40af",
+    "accent": "#f59e0b",
+    "background": "#ffffff",
+    "surface": "#f8fafc",
+    "text": "#0f172a",
+    "muted": "#64748b"
+  },
+  "fonts": {
+    "heading": "'DM Sans', system-ui, sans-serif",
+    "body": "'DM Sans', system-ui, sans-serif",
+    "google_url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+  },
+  "layouts": {
+    "about": [
+      { "key": "split", "label": "Story + Sidebar", "default": true },
+      { "key": "editorial", "label": "Full-width Editorial" }
+    ],
+    "contact": [
+      { "key": "info-map", "label": "Info + Map", "default": true },
+      { "key": "centered", "label": "Centered Card" }
+    ]
+  }
+}

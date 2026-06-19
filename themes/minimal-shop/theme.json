@@ -1,0 +1,28 @@
+{
+  "name": "Minimal Shop",
+  "version": "1.0",
+  "colors": {
+    "primary": "#111827",
+    "secondary": "#374151",
+    "accent": "#6b7280",
+    "background": "#ffffff",
+    "surface": "#f9fafb",
+    "text": "#111827",
+    "muted": "#9ca3af"
+  },
+  "fonts": {
+    "heading": "'Inter', system-ui, sans-serif",
+    "body": "'Inter', system-ui, sans-serif",
+    "google_url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+  },
+  "layouts": {
+    "about": [
+      { "key": "editorial", "label": "Minimal Editorial", "default": true },
+      { "key": "split", "label": "Story + Sidebar" }
+    ],
+    "contact": [
+      { "key": "centered", "label": "Centered Stack", "default": true },
+      { "key": "info-map", "label": "Info + Map" }
+    ]
+  }
+}

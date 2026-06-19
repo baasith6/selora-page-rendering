@@ -1,0 +1,19 @@
+{{ if products.size > 0 }}
+<section class="block block-product-grid section section-collection">
+  <div class="container">
+    {{ if block.props.title }}<h2>{{ block.props.title }}</h2>{{ end }}
+    <div class="product-grid product-grid-premium">
+      {{ for product in products }}
+        {{ if block.props.limit == 0 || for.index < block.props.limit }}
+          {{ include '_shared/product-card-premium.html' product: product }}
+        {{ end }}
+      {{ end }}
+    </div>
+    {{ if block.props.show_view_all }}
+    <div class="section-cta">
+      <a href="products.html" class="btn btn-secondary">View Full Collection</a>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

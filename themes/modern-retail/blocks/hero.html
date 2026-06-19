@@ -1,0 +1,24 @@
+<section class="block block-hero hero hero-split">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      {{ if block.props.title }}
+      <h1>{{ block.props.title }}</h1>
+      {{ else }}
+      <h1>{{ shop.name }}</h1>
+      {{ end }}
+      {{ if block.props.subtitle }}<p class="hero-subtitle">{{ block.props.subtitle }}</p>{{ end }}
+      {{ if block.props.cta_text }}
+        {{ if block.props.cta_link }}
+        <a href="{{ block.props.cta_link }}" class="btn btn-primary btn-lg">{{ block.props.cta_text }}</a>
+        {{ else }}
+        <a href="contact.html" class="btn btn-primary btn-lg">{{ block.props.cta_text }}</a>
+        {{ end }}
+      {{ end }}
+    </div>
+    {{ if block.props.image_url }}
+      <div class="hero-image">
+        <img src="{{ block.props.image_url }}" alt="{{ shop.name }}" loading="eager">
+      </div>
+    {{ end }}
+  </div>
+</section>

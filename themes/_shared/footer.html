@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>{{ shop.name }}</h3>
+      {{ if shop.description }}<p class="muted">{{ shop.description }}</p>{{ end }}
+    </div>
+    <div>
+      <h4>Contact</h4>
+      {{ if shop.phone }}<p><a href="tel:{{ shop.phone }}">{{ shop.phone }}</a></p>{{ end }}
+      {{ if shop.email }}<p><a href="mailto:{{ shop.email }}">{{ shop.email }}</a></p>{{ end }}
+      {{ if shop.address }}<p>{{ shop.address }}</p>{{ end }}
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <div class="social-links">
+        {{ if shop.facebook_url }}<a href="{{ shop.facebook_url }}" target="_blank" rel="noopener">Facebook</a>{{ end }}
+        {{ if shop.instagram_url }}<a href="{{ shop.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{{ end }}
+        {{ if shop.tik_tok_url }}<a href="{{ shop.tik_tok_url }}" target="_blank" rel="noopener">TikTok</a>{{ end }}
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; {{ urls.year }} {{ shop.name }}. Powered by Selora.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

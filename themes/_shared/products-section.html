@@ -1,0 +1,37 @@
+<section class="section">
+  <div class="container">
+    {{ if product_categories.size > 0 }}
+      <div class="category-filters">
+        <button type="button" class="category-filter active" data-category="">All</button>
+        {{ for category in product_categories }}
+          <button type="button" class="category-filter" data-category="{{ category }}">{{ category }}</button>
+        {{ end }}
+      </div>
+    {{ end }}
+    {{ if products.size > 0 }}
+      <div class="product-grid">
+        {{ for product in products }}
+          {{ include '_shared/product-card.html' product: product }}
+        {{ end }}
+      </div>
+    {{ else }}
+      <p class="empty-state">No products available yet. Check back soon!</p>
+    {{ end }}
+  </div>
+</section>
+
+{{ if product_categories.size > 0 }}
+<script>
+document.querySelectorAll('.category-filter').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var selected = btn.getAttribute('data-category') || '';
+    document.querySelectorAll('.category-filter').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(function(card) {
+      var category = card.getAttribute('data-category') || '';
+      card.style.display = !selected || category === selected ? '' : 'none';
+    });
+  });
+});
+</script>
+{{ end }}

@@ -1,0 +1,17 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY src/Selora.sln ./
+COPY src/Selora.Api/Selora.Api.csproj src/Selora.Api/
+COPY src/Selora.Core/Selora.Core.csproj src/Selora.Core/
+COPY src/Selora.Infrastructure/Selora.Infrastructure.csproj src/Selora.Infrastructure/
+RUN dotnet restore src/Selora.Api/Selora.Api.csproj
+COPY src/ ./src/
+RUN dotnet publish src/Selora.Api/Selora.Api.csproj -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app/publish .
+COPY themes /app/themes
+ENV ASPNETCORE_URLS=http://+:8080
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "Selora.Api.dll"]

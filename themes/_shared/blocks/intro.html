@@ -1,0 +1,8 @@
+{{ if block.props.headline || block.props.text }}
+<section class="block block-intro page-header">
+  <div class="container">
+    {{ if block.props.headline }}<h1>{{ block.props.headline }}</h1>{{ end }}
+    {{ if block.props.text }}<p class="lead">{{ block.props.text }}</p>{{ end }}
+  </div>
+</section>
+{{ end }}

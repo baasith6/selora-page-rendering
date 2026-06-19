@@ -1,0 +1,14 @@
+{{ if gallery.size > 0 }}
+<section class="block block-gallery-grid section">
+  <div class="container">
+    {{ if block.props.title }}<h2>{{ block.props.title }}</h2>{{ end }}
+    <div class="gallery-grid">
+      {{ for image in gallery }}
+        <figure class="gallery-item">
+          <img src="{{ image.url }}" alt="{{ image.alt_text | default: shop.name }}" loading="lazy">
+        </figure>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

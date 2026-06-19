@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Selora.Api/Selora.Api.csproj" />
+    <Project Path="src/Selora.Core/Selora.Core.csproj" />
+    <Project Path="src/Selora.Infrastructure/Selora.Infrastructure.csproj" />
+  </Folder>
+</Solution>

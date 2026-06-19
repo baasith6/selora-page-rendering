@@ -1,0 +1,135 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="shop-form">
+  <div class="form-grid">
+    <div class="field span-2">
+      <label for="shopName">Shop Name *</label>
+      <input pInputText id="shopName" formControlName="shopName" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label for="slug">Subdomain Slug *</label>
+      <div class="slug-field">
+        <input pInputText id="slug" formControlName="slug" class="w-full" />
+        <span class="slug-hint">.{{ platformDomain() }}</span>
+      </div>
+      @if (slugError()) {
+        <p-message severity="error" [text]="slugError()!" styleClass="mt-2" />
+      } @else if (slugValid()) {
+        <p-message severity="success" text="Slug is available" styleClass="mt-2" />
+      }
+    </div>
+
+    <div class="field">
+      <label for="themeId">Theme *</label>
+      <p-select
+        inputId="themeId"
+        formControlName="themeId"
+        [options]="themes()"
+        optionLabel="themeName"
+        optionValue="id"
+        placeholder="Select a theme"
+        styleClass="w-full"
+      />
+    </div>
+
+    @if (isEdit()) {
+      <div class="field">
+        <label for="status">Status</label>
+        <p-select
+          inputId="status"
+          formControlName="status"
+          [options]="statusOptions"
+          optionLabel="label"
+          optionValue="value"
+          styleClass="w-full"
+        />
+      </div>
+    }
+
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input pInputText id="phone" formControlName="phone" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label for="whatsappNumber">WhatsApp</label>
+      <input pInputText id="whatsappNumber" formControlName="whatsappNumber" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input pInputText id="email" type="email" formControlName="email" class="w-full" />
+    </div>
+
+    <div class="field span-2">
+      <label for="address">Address</label>
+      <input pInputText id="address" formControlName="address" class="w-full" />
+    </div>
+
+    <div class="field span-2">
+      <label for="description">Business Description</label>
+      <textarea pTextarea id="description" formControlName="description" rows="3" class="w-full"></textarea>
+    </div>
+
+    <div class="field span-2">
+      <label for="googleMapsUrl">Google Maps URL</label>
+      <input pInputText id="googleMapsUrl" formControlName="googleMapsUrl" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label for="facebookUrl">Facebook</label>
+      <input pInputText id="facebookUrl" formControlName="facebookUrl" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label for="instagramUrl">Instagram</label>
+      <input pInputText id="instagramUrl" formControlName="instagramUrl" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label for="tikTokUrl">TikTok</label>
+      <input pInputText id="tikTokUrl" formControlName="tikTokUrl" class="w-full" />
+    </div>
+
+    <div class="field span-2">
+      <label for="whatsappMessageTemplate">WhatsApp Message Template</label>
+      <input
+        pInputText
+        id="whatsappMessageTemplate"
+        formControlName="whatsappMessageTemplate"
+        class="w-full"
+        placeholder="Hi, I'm interested in {productName} priced at {price}."
+      />
+    </div>
+
+    @if (isEdit()) {
+      <div class="field span-2 opening-hours">
+        <label>Opening Hours</label>
+        <div class="hours-grid">
+          @for (group of openingHours.controls; track group.value.day) {
+            <div class="hours-row" [formGroup]="$any(group)">
+              <span class="day">{{ group.value.day }}</span>
+              <label class="checkbox-label">
+                <p-checkbox formControlName="isOpen" [binary]="true" />
+                Open
+              </label>
+              <input pInputText formControlName="open" type="time" class="time-input" [disabled]="!group.value.isOpen" />
+              <span class="time-sep">–</span>
+              <input pInputText formControlName="close" type="time" class="time-input" [disabled]="!group.value.isOpen" />
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="form-actions">
+    <p-button
+      type="submit"
+      [label]="isEdit() ? 'Save Changes' : 'Create Shop'"
+      [loading]="loading()"
+      icon="pi pi-check"
+    />
+  </div>
+</form>
+
+<p-toast />

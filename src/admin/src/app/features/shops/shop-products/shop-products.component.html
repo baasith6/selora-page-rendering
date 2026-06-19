@@ -1,0 +1,146 @@
+<div class="tab-header">
+  <div>
+    <h2>Products</h2>
+    <p>Manage your product catalog</p>
+  </div>
+  <p-button label="Add Product" icon="pi pi-plus" (onClick)="openCreate()" />
+  <p-button label="Add Category" icon="pi pi-tag" severity="secondary" (onClick)="openCategoryDialog()" />
+</div>
+
+<p-table
+  [value]="products()"
+  [loading]="loading()"
+  [rows]="10"
+  [paginator]="true"
+  styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Status</th>
+      <th style="width: 8rem">Actions</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-product>
+    <tr>
+      <td>
+        <div class="product-name">
+          @if (product.imageUrl) {
+            <img [src]="product.imageUrl" [alt]="product.name" class="thumb" />
+          }
+          {{ product.name }}
+        </div>
+      </td>
+      <td>{{ product.category || '—' }}</td>
+      <td>{{ product.price | currency }}</td>
+      <td>
+        <p-tag
+          [value]="product.isAvailable ? 'Available' : 'Unavailable'"
+          [severity]="product.isAvailable ? 'success' : 'secondary'"
+        />
+      </td>
+      <td>
+        <div class="actions">
+          <p-button icon="pi pi-pencil" [text]="true" (onClick)="openEdit(product)" />
+          <p-button icon="pi pi-trash" [text]="true" severity="danger" (onClick)="confirmDelete(product)" />
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="5" class="empty">No products yet. Add your first product.</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-dialog
+  header="Add Category"
+  [visible]="categoryDialogVisible()"
+  (visibleChange)="categoryDialogVisible.set($event)"
+  [modal]="true"
+  [style]="{ width: '24rem' }"
+>
+  <form [formGroup]="categoryForm" class="product-form" (ngSubmit)="saveCategory()">
+    <div class="field">
+      <label>Name *</label>
+      <input pInputText formControlName="name" class="w-full" />
+    </div>
+    <div class="dialog-actions">
+      <p-button label="Cancel" [text]="true" type="button" (onClick)="categoryDialogVisible.set(false)" />
+      <p-button type="submit" label="Save" icon="pi pi-check" [loading]="categorySaving()" />
+    </div>
+  </form>
+</p-dialog>
+
+<p-dialog
+  [header]="editingProduct() ? 'Edit Product' : 'Add Product'"
+  [visible]="dialogVisible()"
+  (visibleChange)="dialogVisible.set($event)"
+  [modal]="true"
+  [style]="{ width: '32rem' }"
+>
+  <form [formGroup]="form" class="product-form" (ngSubmit)="saveProduct()">
+    <div class="field">
+      <label>Name *</label>
+      <input pInputText formControlName="name" class="w-full" />
+    </div>
+    <div class="field">
+      <label>Slug</label>
+      <input pInputText formControlName="slug" class="w-full" placeholder="Auto-generated if empty" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Price *</label>
+        <p-inputnumber formControlName="price" mode="currency" currency="USD" styleClass="w-full" />
+      </div>
+      <div class="field">
+        <label>Sort Order</label>
+        <p-inputnumber formControlName="sortOrder" styleClass="w-full" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <p-select
+        formControlName="productCategoryId"
+        [options]="categories()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select category"
+        styleClass="w-full"
+      />
+    </div>
+    <div class="field">
+      <label>Image</label>
+      <p-select
+        formControlName="imageUrl"
+        [options]="imageOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select from media library"
+        styleClass="w-full"
+      />
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea pTextarea formControlName="description" rows="3" class="w-full"></textarea>
+    </div>
+    <div class="field">
+      <label>WhatsApp Template</label>
+      <input pInputText formControlName="whatsappMessageTemplate" class="w-full" placeholder="Overrides shop default" />
+    </div>
+    <div class="field toggle-field">
+      <label>Available</label>
+      <p-toggleswitch formControlName="isAvailable" />
+    </div>
+    <div class="dialog-actions">
+      <p-button label="Cancel" [text]="true" type="button" (onClick)="dialogVisible.set(false)" />
+      <p-button type="submit" label="Save" icon="pi pi-check" [loading]="saving()" />
+    </div>
+  </form>
+</p-dialog>
+
+<p-confirmDialog />
+<p-toast />

@@ -1,0 +1,11 @@
+{{ if block.props.text }}
+<section class="block block-cta section">
+  <div class="container section-cta">
+    {{ if block.props.link }}
+    <a href="{{ block.props.link }}" class="btn btn-primary btn-lg">{{ block.props.text }}</a>
+    {{ else }}
+    <a href="contact.html" class="btn btn-primary btn-lg">{{ block.props.text }}</a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,123 @@
+<p-toast />
+
+@if (loading()) {
+  <p>Loading theme customizer…</p>
+} @else if (form) {
+  <div class="customize-layout">
+    <div class="customize-panel">
+      <div class="panel-header">
+        <h2>Theme & Branding</h2>
+        <div class="panel-actions">
+          <p-button label="Preview" icon="pi pi-eye" [outlined]="true" (onClick)="refreshPreview()" />
+          <p-button label="Save" icon="pi pi-check" [loading]="saving()" (onClick)="save()" />
+        </div>
+      </div>
+
+      <section class="customize-section">
+        <h3>Theme</h3>
+        <div class="theme-gallery">
+          @for (theme of themes(); track theme.id) {
+            <button
+              type="button"
+              class="theme-card"
+              [class.active]="form.get('themeId')?.value === theme.id"
+              (click)="form.get('themeId')?.setValue(theme.id)"
+            >
+              <img [src]="themePreviewUrl(theme)" [alt]="theme.themeName" />
+              <span>{{ theme.themeName }}</span>
+              @if (form.get('themeId')?.value === theme.id) {
+                <span class="active-badge">Active</span>
+              }
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="customize-section">
+        <h3>Colors</h3>
+        <div class="token-grid">
+          @for (token of colorTokens; track token) {
+            <div class="token-field">
+              <label>{{ colorLabels[token] ?? token }}</label>
+              <div class="color-row">
+                <p-colorpicker [formControl]="$any(form.get(['colors', token]))" />
+                <input type="text" [formControl]="$any(form.get(['colors', token]))" class="color-input" />
+                <p-button icon="pi pi-refresh" [text]="true" (onClick)="resetColor(token)" title="Reset" />
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="customize-section">
+        <h3>Typography</h3>
+        @for (token of fontTokens; track token) {
+          <div class="field">
+            <label>{{ fontLabels[token] ?? token }}</label>
+            <input type="text" [formControl]="$any(form.get(['fonts', token]))" class="text-input" />
+          </div>
+        }
+        <div class="field">
+          <label>{{ fontLabels['google_url'] }}</label>
+          <input type="text" [formControl]="$any(form.get(['fonts', 'google_url']))" class="text-input" />
+        </div>
+      </section>
+
+      <section class="customize-section">
+        <h3>Brand Assets</h3>
+        <div class="field">
+          <label>Logo placement</label>
+          <p-selectbutton [options]="logoOptions" formControlName="logoPlacement" optionLabel="label" optionValue="value" />
+        </div>
+        <div class="field">
+          <label>Banner placement</label>
+          <p-selectbutton [options]="bannerOptions" formControlName="bannerPlacement" optionLabel="label" optionValue="value" />
+        </div>
+      </section>
+
+      @if (layoutPageTypes.length > 0) {
+        <section class="customize-section">
+          <h3>Page Layouts</h3>
+          @for (layoutPage of layoutPageTypes; track layoutPage.key) {
+            <div class="field">
+              <label>{{ layoutPage.label }}</label>
+              <p-select
+                [formControl]="$any(form.get(['pageLayouts', layoutPage.key]))"
+                [options]="layoutPage.options"
+                optionLabel="label"
+                optionValue="key"
+                placeholder="Select layout"
+              />
+            </div>
+          }
+        </section>
+      }
+
+      <section class="customize-section">
+        <h3>Custom CSS</h3>
+        <textarea pTextarea formControlName="customCss" rows="8" class="mono-textarea" placeholder="/* Per-shop CSS overrides */"></textarea>
+      </section>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-toolbar">
+        <label>Preview page</label>
+        <p-select
+          [options]="previewPages"
+          [ngModel]="previewPage()"
+          (ngModelChange)="onPreviewPageChange($event)"
+          optionLabel="label"
+          optionValue="value"
+        />
+      </div>
+      @if (previewUrl()) {
+        <iframe [src]="previewUrl()" title="Site preview" class="preview-frame"></iframe>
+      } @else {
+        <div class="preview-placeholder">
+          <p>Save or click Preview to generate a live draft.</p>
+          <p-button label="Generate Preview" icon="pi pi-eye" (onClick)="refreshPreview()" />
+        </div>
+      }
+    </div>
+  </div>
+}

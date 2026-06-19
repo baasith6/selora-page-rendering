@@ -1,0 +1,150 @@
+<p-toast />
+
+@if (loading()) {
+  <p>Loading page builder…</p>
+} @else {
+  <div class="builder-toolbar">
+    <p-select
+      [options]="pages()"
+      [ngModel]="selectedPageId()"
+      (ngModelChange)="selectPage($event)"
+      optionLabel="title"
+      optionValue="id"
+      placeholder="Select page"
+    />
+    <div class="toolbar-actions">
+      <p-button label="Preview" icon="pi pi-eye" [outlined]="true" (onClick)="refreshPreview()" />
+      <p-button label="Save Page" icon="pi pi-check" [loading]="saving()" (onClick)="savePage()" />
+    </div>
+  </div>
+
+  <div class="builder-layout">
+    <aside class="builder-sidebar">
+      <h3>Blocks</h3>
+      @for (def of allowedBlockTypes(); track def.type) {
+        <p-button
+          [label]="'+ ' + def.label"
+          [outlined]="true"
+          styleClass="block-add-btn"
+          (onClick)="addBlock(def.type)"
+        />
+      }
+
+      <h3 class="nav-heading">Navigation</h3>
+      <div cdkDropList (cdkDropListDropped)="onNavDrop($event)" class="nav-list">
+        @for (page of pages(); track page.id) {
+          <div cdkDrag class="nav-item">
+            <span cdkDragHandle class="drag-handle pi pi-bars"></span>
+            <span>{{ pageTypeLabels[page.pageType] }}</span>
+          </div>
+        }
+      </div>
+      <p-button label="Save Nav Order" [text]="true" (onClick)="saveNavOrder()" />
+    </aside>
+
+    <main class="builder-canvas">
+      @if (seoForm) {
+        <details class="seo-panel">
+          <summary>SEO & visibility</summary>
+          <form [formGroup]="seoForm" class="seo-form">
+            <label>Page title<input pInputText formControlName="title" /></label>
+            <label>Meta title<input pInputText formControlName="metaTitle" /></label>
+            <label>Meta description<textarea pTextarea formControlName="metaDescription" rows="2"></textarea></label>
+            <label class="checkbox-row"><p-checkbox formControlName="isActive" [binary]="true" /> Visible in navigation</label>
+          </form>
+        </details>
+      }
+
+      <div cdkDropList (cdkDropListDropped)="onBlockDrop($event)" class="block-list">
+        @for (block of envelope()?.blocks ?? []; track block.id) {
+          <article
+            cdkDrag
+            class="block-card"
+            [class.selected]="selectedBlockId() === block.id"
+            (click)="selectedBlockId.set(block.id)"
+          >
+            <div class="block-card-header">
+              <span cdkDragHandle class="drag-handle pi pi-bars"></span>
+              <strong>{{ blockLabel(block.type) }}</strong>
+              <div class="block-card-actions">
+                <p-button icon="pi pi-copy" [text]="true" (onClick)="duplicateBlock(block.id); $event.stopPropagation()" />
+                <p-button icon="pi pi-trash" [text]="true" severity="danger" (onClick)="removeBlock(block.id); $event.stopPropagation()" />
+              </div>
+            </div>
+            <div class="block-card-preview">{{ block.type }}</div>
+          </article>
+        } @empty {
+          <p class="empty-state">Add blocks from the palette to build this page.</p>
+        }
+      </div>
+    </main>
+
+    <aside class="builder-properties">
+      <h3>Properties</h3>
+      @if (selectedBlock(); as block) {
+        @for (field of selectedBlockFields(); track field.key) {
+          <div class="prop-field">
+            <label>{{ field.label }}</label>
+            @switch (field.fieldType) {
+              @case ('textarea') {
+                <textarea
+                  pTextarea
+                  [ngModel]="block.props[field.key]"
+                  (ngModelChange)="updateBlockProp(field.key, $event)"
+                  rows="3"
+                ></textarea>
+              }
+              @case ('html') {
+                <textarea
+                  pTextarea
+                  [ngModel]="block.props[field.key]"
+                  (ngModelChange)="updateBlockProp(field.key, $event)"
+                  rows="6"
+                  class="mono"
+                ></textarea>
+              }
+              @case ('boolean') {
+                <p-checkbox
+                  [ngModel]="block.props[field.key]"
+                  (ngModelChange)="updateBlockProp(field.key, $event)"
+                  [binary]="true"
+                />
+              }
+              @case ('number') {
+                <p-inputnumber
+                  [ngModel]="block.props[field.key]"
+                  (ngModelChange)="updateBlockProp(field.key, $event)"
+                />
+              }
+              @case ('string-list') {
+                @for (item of $any(block.props[field.key] ?? []); track $index; let i = $index) {
+                  <div class="string-list-row">
+                    <input pInputText [ngModel]="item" (ngModelChange)="updateStringListItem(field.key, i, $event)" />
+                    <p-button icon="pi pi-times" [text]="true" (onClick)="removeStringListItem(field.key, i)" />
+                  </div>
+                }
+                <p-button label="Add item" [text]="true" (onClick)="addStringListItem(field.key)" />
+              }
+              @default {
+                <input
+                  pInputText
+                  [ngModel]="block.props[field.key]"
+                  (ngModelChange)="updateBlockProp(field.key, $event)"
+                />
+              }
+            }
+          </div>
+        }
+      } @else {
+        <p class="empty-state">Select a block to edit its properties.</p>
+      }
+
+      @if (previewUrl()) {
+        <div class="mini-preview">
+          <h4>Preview</h4>
+          <iframe [src]="previewUrl()" title="Page preview" class="preview-frame"></iframe>
+        </div>
+      }
+    </aside>
+  </div>
+}

@@ -1,0 +1,28 @@
+<div class="login-page">
+  <p-card header="Selora Admin" subheader="Sign in to manage shop websites">
+    @if (error()) {
+      <p-message severity="error" [text]="error()!" styleClass="mb-4 w-full" />
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input pInputText id="email" type="email" formControlName="email" class="w-full" />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <p-password
+          id="password"
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+        />
+      </div>
+
+      <p-button type="submit" label="Sign in" [loading]="loading()" styleClass="w-full" />
+    </form>
+  </p-card>
+</div>

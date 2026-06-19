@@ -1,0 +1,59 @@
+<div class="page-header">
+  <div>
+    <h1>Shops</h1>
+    <p>Manage shop websites</p>
+  </div>
+  <p-button label="Create Shop" icon="pi pi-plus" routerLink="/shops/new" />
+</div>
+
+<p-table
+  [value]="shops()"
+  [loading]="loading()"
+  [rows]="10"
+  [paginator]="true"
+  styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Shop Name</th>
+      <th>Slug</th>
+      <th>Theme</th>
+      <th>Status</th>
+      <th>Updated</th>
+      <th style="width: 8rem">Actions</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-shop>
+    <tr>
+      <td>{{ shop.shopName }}</td>
+      <td><code>{{ shop.slug }}</code></td>
+      <td>{{ shop.themeName }}</td>
+      <td>
+        <p-tag
+          [value]="statusLabel(shop.status)"
+          [severity]="statusSeverityFor(shop.status)"
+        />
+      </td>
+      <td>{{ shop.updatedAt | date: 'mediumDate' }}</td>
+      <td>
+        <div class="actions">
+          <p-button icon="pi pi-pencil" [text]="true" (onClick)="editShop(shop.id)" />
+          <p-button
+            icon="pi pi-trash"
+            [text]="true"
+            severity="danger"
+            (onClick)="confirmArchive(shop)"
+          />
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6" class="empty">No shops yet. Create your first shop to get started.</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-confirmDialog />
+<p-toast />

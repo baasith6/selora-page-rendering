@@ -1,0 +1,20 @@
+<article class="product-card"{{ if product.category }} data-category="{{ product.category }}"{{ end }}>
+  {{ if product.image_url }}
+    <div class="product-image">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+    </div>
+  {{ end }}
+  <div class="product-body">
+    {{ if product.category }}<span class="product-category" data-category="{{ product.category }}">{{ product.category }}</span>{{ end }}
+    <h3 class="product-name">{{ product.name }}</h3>
+    {{ if product.description }}<p class="product-desc">{{ product.description }}</p>{{ end }}
+    <div class="product-footer">
+      <span class="product-price">{{ product.price_formatted }}</span>
+      {{ if product.is_available && product.whatsapp_url != "" }}
+        <a href="{{ product.whatsapp_url }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Inquire</a>
+      {{ else if !product.is_available }}
+        <span class="badge unavailable">Unavailable</span>
+      {{ end }}
+    </div>
+  </div>
+</article>

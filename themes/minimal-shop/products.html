@@ -1,0 +1,14 @@
+{{ include '_shared/head.html' }}
+<body>
+{{ include '_shared/nav.html' }}
+
+<section class="page-header">
+  <div class="container">
+    <h1>{{ page.title }}</h1>
+    {{ if page.content.intro_text }}<p class="lead">{{ page.content.intro_text }}</p>{{ end }}
+  </div>
+</section>
+
+{{ include '_shared/products-section.html' }}
+
+{{ include '_shared/footer.html' }}

@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: selora-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-selora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-selora}
+    volumes:
+      - selora_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-selora}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.api
+    container_name: selora-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-selora};Username=${POSTGRES_USER:-selora};Password=${POSTGRES_PASSWORD}
+      Jwt__Secret: ${JWT_SECRET}
+      Jwt__Issuer: Selora
+      Jwt__Audience: SeloraAdmin
+      AdminBootstrap__Email: ${ADMIN_EMAIL:-}
+      AdminBootstrap__Password: ${ADMIN_PASSWORD:-}
+      Cors__AllowedOrigins__0: ${CORS_ORIGINS:-https://admin.yourplatform.com}
+      R2Storage__Enabled: ${R2_ENABLED:-true}
+      R2Storage__AccountId: ${R2_ACCOUNT_ID}
+      R2Storage__AccessKeyId: ${R2_ACCESS_KEY_ID}
+      R2Storage__SecretAccessKey: ${R2_SECRET_ACCESS_KEY}
+      R2Storage__BucketName: ${R2_BUCKET_NAME:-selora-sites}
+      R2Storage__PublicBaseUrl: ${R2_PUBLIC_BASE_URL}
+      SiteGenerator__PlatformDomain: ${PLATFORM_DOMAIN:-yourplatform.com}
+      SiteGenerator__PreviewBaseUrl: ${API_PUBLIC_URL:-https://api.yourplatform.com}/preview
+      MediaStorage__PublicBaseUrl: ${API_PUBLIC_URL:-https://api.yourplatform.com}/uploads
+    ports:
+      - "8080:8080"
+    volumes:
+      - selora_uploads:/var/selora/uploads
+      - selora_builds:/var/selora/builds
+      - ./themes:/app/themes:ro
+
+volumes:
+  selora_pgdata:
+  selora_uploads:
+  selora_builds:

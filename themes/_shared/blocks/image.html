@@ -1,0 +1,10 @@
+{{ if block.props.image_url }}
+<section class="block block-image section">
+  <div class="container">
+    <figure class="content-image">
+      <img src="{{ block.props.image_url }}" alt="{{ block.props.alt | default: shop.name }}" loading="lazy">
+      {{ if block.props.caption }}<figcaption>{{ block.props.caption }}</figcaption>{{ end }}
+    </figure>
+  </div>
+</section>
+{{ end }}

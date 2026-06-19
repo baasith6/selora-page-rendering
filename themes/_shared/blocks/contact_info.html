@@ -1,0 +1,28 @@
+<section class="block block-contact-info section">
+  <div class="container">
+    <h2>{{ if block.props.title }}{{ block.props.title }}{{ else }}Get in Touch{{ end }}</h2>
+    <div class="contact-info">
+      {{ if shop.phone }}
+        <div class="contact-item">
+          <strong>Phone</strong>
+          <a href="tel:{{ shop.phone }}">{{ shop.phone }}</a>
+        </div>
+      {{ end }}
+      {{ if shop.email }}
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+        </div>
+      {{ end }}
+      {{ if shop.address }}
+        <div class="contact-item">
+          <strong>Address</strong>
+          <p>{{ shop.address }}</p>
+        </div>
+      {{ end }}
+      {{ if block.props.show_whatsapp && shop.whatsapp_number_digits }}
+        <a href="https://wa.me/{{ shop.whatsapp_number_digits }}" class="btn btn-whatsapp" target="_blank" rel="noopener">Message on WhatsApp</a>
+      {{ end }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+{{ if block.props.items.size > 0 }}
+<section class="block block-highlights section">
+  <div class="container">
+    <aside class="highlights">
+      <h2>{{ if block.props.title }}{{ block.props.title }}{{ else }}Why Choose Us{{ end }}</h2>
+      <ul>
+        {{ for item in block.props.items }}
+          <li>{{ item }}</li>
+        {{ end }}
+      </ul>
+    </aside>
+  </div>
+</section>
+{{ end }}

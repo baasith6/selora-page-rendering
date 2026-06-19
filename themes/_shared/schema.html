@@ -1,0 +1,54 @@
+{{ if page.page_type == "home" || page.page_type == "contact" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": {{ json shop.name }},
+  "url": {{ json urls.canonical_url }},
+  {{ if shop.description }}"description": {{ json shop.description }},{{ end }}
+  {{ if shop.phone }}"telephone": {{ json shop.phone }},{{ end }}
+  {{ if shop.email }}"email": {{ json shop.email }},{{ end }}
+  {{ if shop.address }}"address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ json shop.address }}
+  },{{ end }}
+  {{ if shop.logo_url }}"image": {{ json shop.logo_url }},{{ end }}
+  {{ if shop.facebook_url || shop.instagram_url || shop.tiktok_url }}"sameAs": [
+    {{~ if shop.facebook_url ~}}{{ json shop.facebook_url }}{{~ end ~}}
+    {{~ if shop.instagram_url ~}}{{ if shop.facebook_url }},{{ end }}{{ json shop.instagram_url }}{{~ end ~}}
+    {{~ if shop.tiktok_url ~}}{{ if shop.facebook_url || shop.instagram_url }},{{ end }}{{ json shop.tiktok_url }}{{~ end ~}}
+  ],{{ end }}
+  "priceRange": "$$"
+}
+</script>
+{{ end }}
+
+{{ if page.page_type == "products" && products.size > 0 }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {{ for product in products }}
+    {
+      "@type": "ListItem",
+      "position": {{ for.index + 1 }},
+      "item": {
+        "@type": "Product",
+        "name": {{ json product.name }},
+        {{ if product.description }}"description": {{ json product.description }},{{ end }}
+        {{ if product.image_url }}"image": {{ json product.image_url }},{{ end }}
+        {{ if product.category }}"category": {{ json product.category }},{{ end }}
+        "offers": {
+          "@type": "Offer",
+          "price": {{ product.price }},
+          "priceCurrency": "USD",
+          "availability": {{ if product.is_available }}"https://schema.org/InStock"{{ else }}"https://schema.org/OutOfStock"{{ end }}
+        }
+      }
+    }{{ if !for.last }},{{ end }}
+    {{ end }}
+  ]
+}
+</script>
+{{ end }}

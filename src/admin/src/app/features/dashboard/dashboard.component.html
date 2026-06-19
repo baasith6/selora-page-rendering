@@ -1,0 +1,33 @@
+<div class="dashboard">
+  <div class="header">
+    <h1>Dashboard</h1>
+    <p>Overview of your managed shop websites</p>
+  </div>
+
+  @if (loading()) {
+    <p>Loading stats...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (stats(); as s) {
+    <div class="stats-grid">
+      <p-card header="Total Shops">
+        <span class="stat-value">{{ s.totalShops }}</span>
+      </p-card>
+      <p-card header="Draft">
+        <span class="stat-value">{{ s.draftShops }}</span>
+      </p-card>
+      <p-card header="Preview Ready">
+        <span class="stat-value">{{ s.previewReadyShops }}</span>
+      </p-card>
+      <p-card header="Live">
+        <span class="stat-value live">{{ s.liveShops }}</span>
+      </p-card>
+      <p-card header="Failed Deployments">
+        <span class="stat-value failed">{{ s.failedDeployments }}</span>
+      </p-card>
+      <p-card header="Updated This Week">
+        <span class="stat-value">{{ s.recentlyUpdatedShops }}</span>
+      </p-card>
+    </div>
+  }
+</div>

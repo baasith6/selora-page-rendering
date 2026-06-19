@@ -1,0 +1,80 @@
+<div class="tab-header">
+  <div>
+    <h2>Media Library</h2>
+    <p>Upload images for products, gallery, logo, and banners</p>
+  </div>
+</div>
+
+<div class="upload-section" [formGroup]="uploadForm">
+  <div class="upload-options">
+    <div class="field">
+      <label>Usage Type</label>
+      <p-select
+        formControlName="usageType"
+        [options]="usageOptions"
+        optionLabel="label"
+        optionValue="value"
+        styleClass="w-full"
+      />
+    </div>
+    <div class="field">
+      <label>Alt Text</label>
+      <input pInputText formControlName="altText" class="w-full" placeholder="Optional description" />
+    </div>
+  </div>
+  <p-fileupload
+    mode="basic"
+    chooseLabel="Choose Image"
+    accept="image/*"
+    [auto]="true"
+    [customUpload]="true"
+    (uploadHandler)="onUpload($event)"
+    [disabled]="uploading()"
+  />
+</div>
+
+@if (loading()) {
+  <p class="loading">Loading media…</p>
+} @else if (files().length === 0) {
+  <p class="empty">No media uploaded yet.</p>
+} @else {
+  <div class="media-grid">
+    @for (file of files(); track file.id) {
+      <div class="media-card">
+        <div class="preview">
+          @if (isImage(file.contentType)) {
+            <img [src]="file.url" [alt]="file.altText ?? file.fileName" />
+          } @else {
+            <div class="file-icon"><i class="pi pi-file"></i></div>
+          }
+        </div>
+        <div class="media-info">
+          <span class="filename" [title]="file.fileName">{{ file.fileName }}</span>
+          <span class="meta">{{ formatSize(file.sizeBytes) }} · {{ file.createdAt | date: 'shortDate' }}</span>
+          <p-select
+            [ngModel]="file.usageType"
+            (ngModelChange)="updateUsage(file, $event)"
+            [options]="usageOptions"
+            optionLabel="label"
+            optionValue="value"
+            styleClass="w-full usage-select"
+          />
+          <input
+            pInputText
+            class="w-full alt-input"
+            [value]="file.altText ?? ''"
+            placeholder="Alt text"
+            (change)="updateAltText(file, $any($event.target).value)"
+          />
+          <div class="card-actions">
+            <p-button icon="pi pi-copy" [text]="true" size="small" (onClick)="copyUrl(file.url)" />
+            <p-button icon="pi pi-trash" [text]="true" size="small" severity="danger" (onClick)="confirmDelete(file)" />
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+<p-confirmDialog />
+<p-toast />

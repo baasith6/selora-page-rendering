@@ -1,0 +1,29 @@
+{{ include '_shared/head.html' }}
+<body>
+{{ include '_shared/nav.html' }}
+{{ include '_shared/page-blocks.html' }}
+{{ if shop.phone || shop.whatsapp_number_digits || shop.email }}
+<section class="trust-strip">
+  <div class="container trust-strip-inner">
+    {{ if shop.phone }}
+      <div class="trust-item">
+        <span class="trust-label">Call us</span>
+        <a href="tel:{{ shop.phone }}">{{ shop.phone }}</a>
+      </div>
+    {{ end }}
+    {{ if shop.whatsapp_number_digits }}
+      <div class="trust-item">
+        <span class="trust-label">WhatsApp</span>
+        <a href="https://wa.me/{{ shop.whatsapp_number_digits }}" target="_blank" rel="noopener">Message us</a>
+      </div>
+    {{ end }}
+    {{ if shop.email }}
+      <div class="trust-item">
+        <span class="trust-label">Email</span>
+        <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+{{ include '_shared/footer.html' }}

@@ -1,0 +1,69 @@
+{{ include '_shared/head.html' }}
+<body>
+{{ include '_shared/nav.html' }}
+
+<section class="page-header">
+  <div class="container">
+    <h1>{{ page.title }}</h1>
+    {{ if page.content.intro_text }}<p class="lead">{{ page.content.intro_text }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      {{ if shop.phone }}
+        <div class="contact-item">
+          <strong>Phone</strong>
+          <a href="tel:{{ shop.phone }}">{{ shop.phone }}</a>
+        </div>
+      {{ end }}
+      {{ if shop.email }}
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+        </div>
+      {{ end }}
+      {{ if shop.address }}
+        <div class="contact-item">
+          <strong>Address</strong>
+          <p>{{ shop.address }}</p>
+        </div>
+      {{ end }}
+      {{ if shop.whatsapp_number_digits }}
+        <a href="https://wa.me/{{ shop.whatsapp_number_digits }}" class="btn btn-whatsapp" target="_blank" rel="noopener">Message on WhatsApp</a>
+      {{ end }}
+
+      {{ if shop.opening_hours.size > 0 }}
+      <div class="opening-hours">
+        <h3>Opening Hours</h3>
+        <table>
+          {{ for entry in shop.opening_hours }}
+            <tr>
+              <td>{{ entry.day }}</td>
+              <td>
+                {{ if entry.is_open }}
+                  {{ entry.open }} – {{ entry.close }}
+                {{ else }}
+                  Closed
+                {{ end }}
+              </td>
+            </tr>
+          {{ end }}
+        </table>
+      </div>
+      {{ end }}
+    </div>
+
+    {{ if page.content.show_map && shop.google_maps_url }}
+      <div class="contact-map">
+        <a href="{{ shop.google_maps_url }}" class="map-link" target="_blank" rel="noopener">
+          View on Google Maps →
+        </a>
+      </div>
+    {{ end }}
+  </div>
+</section>
+
+{{ include '_shared/footer.html' }}

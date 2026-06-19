@@ -1,0 +1,15 @@
+name = "selora-sites"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+PLATFORM_DOMAIN = "yourplatform.com"
+
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "selora-sites"
+
+# Route examples (configure in Cloudflare dashboard or uncomment):
+# routes = [
+#   { pattern = "*.yourplatform.com/*", zone_name = "yourplatform.com" }
+# ]

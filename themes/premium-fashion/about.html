@@ -1,0 +1,33 @@
+{{ include '_shared/head.html' }}
+<body>
+{{ include '_shared/nav.html' }}
+
+<section class="page-header">
+  <div class="container">
+    {{ if page.content.headline }}
+    <h1>{{ page.content.headline }}</h1>
+    {{ else }}
+    <h1>{{ page.title }}</h1>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-layout">
+    <div class="about-story">
+      <!-- STORY_HTML -->
+    </div>
+    {{ if page.content.highlights.size > 0 }}
+    <aside class="highlights">
+      <h2>Why Choose Us</h2>
+      <ul>
+        {{ for item in page.content.highlights }}
+          <li>{{ item }}</li>
+        {{ end }}
+      </ul>
+    </aside>
+    {{ end }}
+  </div>
+</section>
+
+{{ include '_shared/footer.html' }}

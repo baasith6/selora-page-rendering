@@ -1,0 +1,7 @@
+{{ if block.props.html }}
+<section class="block block-rich-text section">
+  <div class="container">
+    <div class="rich-text-content">{{ block.props.html | raw_html }}</div>
+  </div>
+</section>
+{{ end }}

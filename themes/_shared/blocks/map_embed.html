@@ -1,0 +1,15 @@
+{{ if block.props.show_map && shop.google_maps_url }}
+<section class="block block-map-embed section">
+  <div class="container contact-map">
+    <iframe
+      class="map-iframe"
+      src="{{ shop.google_maps_url | map_embed_url }}"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+      title="Map location for {{ shop.name }}">
+    </iframe>
+    <a href="{{ shop.google_maps_url }}" class="map-link" target="_blank" rel="noopener">Open in Google Maps →</a>
+  </div>
+</section>
+{{ end }}

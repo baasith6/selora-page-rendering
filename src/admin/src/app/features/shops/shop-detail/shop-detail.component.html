@@ -1,0 +1,55 @@
+<div class="page-header">
+  <div>
+    <p-button icon="pi pi-arrow-left" [text]="true" routerLink="/shops" label="Back to Shops" />
+    @if (shop(); as s) {
+      <div class="title-row">
+        <h1>{{ s.shopName }}</h1>
+        <p-tag [value]="statusLabel(s.status)" [severity]="statusSeverityFor(s.status)" />
+      </div>
+      <p><code>{{ s.slug }}.{{ platformDomain() }}</code></p>
+    } @else {
+      <h1>Shop Details</h1>
+    }
+  </div>
+</div>
+
+<p-tabs value="0">
+  <p-tablist>
+    <p-tab value="0">Details</p-tab>
+    <p-tab value="1">Customize</p-tab>
+    <p-tab value="2">Pages</p-tab>
+    <p-tab value="3">Products</p-tab>
+    <p-tab value="4">Media</p-tab>
+    <p-tab value="5">Deploy</p-tab>
+  </p-tablist>
+  <p-tabpanels>
+    <p-tabpanel value="0">
+      <app-shop-form [shopId]="shopId()" (saved)="onSaved($event)" />
+    </p-tabpanel>
+    <p-tabpanel value="1">
+      @if (shopId()) {
+        <app-shop-customize [shopId]="shopId()" />
+      }
+    </p-tabpanel>
+    <p-tabpanel value="2">
+      @if (shopId()) {
+        <app-page-builder [shopId]="shopId()" />
+      }
+    </p-tabpanel>
+    <p-tabpanel value="3">
+      @if (shopId()) {
+        <app-shop-products [shopId]="shopId()" />
+      }
+    </p-tabpanel>
+    <p-tabpanel value="4">
+      @if (shopId()) {
+        <app-shop-media [shopId]="shopId()" />
+      }
+    </p-tabpanel>
+    <p-tabpanel value="5">
+      @if (shopId()) {
+        <app-shop-deploy [shopId]="shopId()" />
+      }
+    </p-tabpanel>
+  </p-tabpanels>
+</p-tabs>

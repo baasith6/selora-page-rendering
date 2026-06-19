@@ -1,0 +1,17 @@
+<section class="block block-hero hero hero-minimal">
+  <div class="container">
+    {{ if block.props.title }}
+    <h1>{{ block.props.title }}</h1>
+    {{ else }}
+    <h1>{{ shop.name }}</h1>
+    {{ end }}
+    {{ if block.props.subtitle }}<p class="hero-subtitle">{{ block.props.subtitle }}</p>{{ end }}
+    {{ if block.props.cta_text }}
+      {{ if block.props.cta_link }}
+      <a href="{{ block.props.cta_link }}" class="btn btn-primary">{{ block.props.cta_text }}</a>
+      {{ else }}
+      <a href="contact.html" class="btn btn-primary">{{ block.props.cta_text }}</a>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>

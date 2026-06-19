@@ -1,0 +1,130 @@
+<div class="tab-header">
+  <div>
+    <h2>Deploy</h2>
+    <p>Generate a preview, approve, and publish your shop website</p>
+  </div>
+  <p-button
+    label="Generate Preview"
+    icon="pi pi-play"
+    [loading]="actionLoading() || polling()"
+    (onClick)="generatePreview()"
+  />
+</div>
+
+@if (latest(); as current) {
+  <div class="current-deployment">
+    <h3>Current Deployment</h3>
+    <div class="current-grid">
+      <div>
+        <span class="label">Version</span>
+        <span>v{{ current.version }}</span>
+      </div>
+      <div>
+        <span class="label">Status</span>
+        <p-tag
+          [value]="statusLabel(current.status)"
+          [severity]="statusSeverityFor(current.status)"
+        />
+      </div>
+      @if (current.previewUrl) {
+        <div class="span-2">
+          <span class="label">Preview</span>
+          <a [href]="current.previewUrl" target="_blank" rel="noopener">{{ current.previewUrl }}</a>
+        </div>
+      }
+      @if (current.liveUrl) {
+        <div class="span-2">
+          <span class="label">Live URL</span>
+          <a [href]="current.liveUrl" target="_blank" rel="noopener">{{ current.liveUrl }}</a>
+        </div>
+      }
+      @if (current.errorMessage) {
+        <div class="span-2">
+          <p-message severity="error" [text]="current.errorMessage" />
+        </div>
+      }
+    </div>
+
+    <div class="actions">
+      @if (current.status === DeploymentStatus.PreviewReady) {
+        <p-button
+          label="Approve Preview"
+          icon="pi pi-check"
+          severity="success"
+          [loading]="actionLoading()"
+          (onClick)="approve(current)"
+        />
+      }
+      @if (current.status === DeploymentStatus.Approved) {
+        <p-button
+          label="Publish Live"
+          icon="pi pi-cloud-upload"
+          [loading]="actionLoading() || polling()"
+          (onClick)="publish(current)"
+        />
+      }
+    </div>
+  </div>
+}
+
+<h3>Deployment History</h3>
+<p-table
+  [value]="deployments()"
+  [loading]="loading()"
+  [rows]="10"
+  [paginator]="true"
+  styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Version</th>
+      <th>Status</th>
+      <th>Preview</th>
+      <th>Live</th>
+      <th>Created</th>
+      <th></th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-d>
+    <tr>
+      <td>v{{ d.version }}</td>
+      <td>
+        <p-tag [value]="statusLabel(d.status)" [severity]="statusSeverityFor(d.status)" />
+      </td>
+      <td>
+        @if (d.previewUrl) {
+          <a [href]="d.previewUrl" target="_blank" rel="noopener">Open</a>
+        } @else {
+          —
+        }
+      </td>
+      <td>
+        @if (d.liveUrl) {
+          <a [href]="d.liveUrl" target="_blank" rel="noopener">Open</a>
+        } @else {
+          —
+        }
+      </td>
+      <td>{{ d.createdAt | date: 'medium' }}</td>
+      <td>
+        @if (canRollback(d)) {
+          <p-button
+            label="Rollback to v{{ d.version }}"
+            icon="pi pi-history"
+            severity="secondary"
+            size="small"
+            [loading]="actionLoading()"
+            (onClick)="rollback(d)"
+          />
+        }
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6" class="empty">No deployments yet. Generate a preview to get started.</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-toast />

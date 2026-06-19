@@ -1,0 +1,23 @@
+{{ if shop.opening_hours.size > 0 }}
+<section class="block block-opening-hours section">
+  <div class="container">
+    <div class="opening-hours">
+      <h3>{{ if block.props.title }}{{ block.props.title }}{{ else }}Opening Hours{{ end }}</h3>
+      <table>
+        {{ for entry in shop.opening_hours }}
+          <tr>
+            <td>{{ entry.day }}</td>
+            <td>
+              {{ if entry.is_open }}
+                {{ entry.open }} – {{ entry.close }}
+              {{ else }}
+                Closed
+              {{ end }}
+            </td>
+          </tr>
+        {{ end }}
+      </table>
+    </div>
+  </div>
+</section>
+{{ end }}

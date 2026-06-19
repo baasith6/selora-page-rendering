@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.meta_title }} | {{ shop.name }}</title>
+  <meta name="description" content="{{ page.meta_description }}">
+  <link rel="canonical" href="{{ urls.canonical_url }}">
+  <meta property="og:title" content="{{ page.meta_title }} | {{ shop.name }}">
+  <meta property="og:description" content="{{ page.meta_description }}">
+  <meta property="og:url" content="{{ urls.canonical_url }}">
+  <meta property="og:type" content="website">
+  {{ if shop.logo_url }}<meta property="og:image" content="{{ shop.logo_url }}">{{ end }}
+  {{ if theme.fonts.google_url }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ theme.fonts.google_url }}">
+  {{ end }}
+  <link rel="stylesheet" href="assets/css/style.css">
+  {{ if platform.analytics_script_url }}
+  <script defer src="{{ platform.analytics_script_url }}"></script>
+  {{ end }}
+  {{ include '_shared/schema.html' }}
+  <style>
+    :root {
+      --color-primary: {{ theme.colors.primary }};
+      --color-secondary: {{ theme.colors.secondary }};
+      --color-accent: {{ theme.colors.accent }};
+      --color-bg: {{ theme.colors.background }};
+      --color-surface: {{ theme.colors.surface }};
+      --color-text: {{ theme.colors.text }};
+      --color-muted: {{ theme.colors.muted }};
+      --font-heading: {{ theme.fonts.heading }};
+      --font-body: {{ theme.fonts.body }};
+    }
+  </style>
+  {{ if branding.custom_css }}
+  <style>{{ branding.custom_css }}</style>
+  {{ end }}
+</head>
